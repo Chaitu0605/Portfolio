@@ -201,9 +201,9 @@ figure.ips:after{content:none}
 @media(max-width:420px){.career{padding:12px;font-size:13px}.career header{font-size:clamp(12px,4vw,16px);gap:3px}.career #replay{padding:5px}.job,.cv{padding:9px;gap:8px}}
  .toolset{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:38px 0 28px;scroll-margin-top:40px}
 .toolset h3{grid-column:1/-1;margin:0;font-size:clamp(26px,3vw,32px)}
-.toolset span{display:flex;align-items:center;justify-content:center;gap:15px;border:1px solid #74ddff50;background:linear-gradient(120deg,#142f4d,#0d2038);border-radius:18px;padding:22px 10px;color:white;font:650 clamp(20px,2vw,24px)/1.3 system-ui}
-.toolset svg{width:36px;height:36px}
-@media(max-width:720px){.toolset{grid-template-columns:1fr;gap:12px}.toolset span{justify-content:flex-start;padding:15px 22px}.toolset svg{width:30px;height:30px}}
+.toolset span{display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0;color:white;font:650 clamp(16px,2.5vw,24px)/1.3 system-ui}
+.toolset svg{width:clamp(56px,12vw,84px);height:auto;filter:drop-shadow(0 5px 14px #5687ff30)}
+@media(max-width:620px){.toolset{column-gap:4px}.toolset span{font-size:clamp(14px,4.5vw,19px);gap:10px}}
 </style></head>
 <body id="top">
 <div class="sky"><nav><a class="logo" href="#top">BCK<span>.</span></a><div class="pill"><a href="#top">Home</a><a href="#work">Projects</a><a href="#skills">Technologies</a><a href="#about">About</a></div><a href="#contact">Get in touch</a></nav>
@@ -242,9 +242,9 @@ figure.ips:after{content:none}
 <div><b>{ }</b><h3>Backend &amp; data</h3><p>Python · FastAPI · Node.js · Express · MongoDB</p></div>
 <div><b>✦</b><h3>AI &amp; media</h3><p>Gemini API · Chrome APIs · MediaRecorder · FFmpeg</p></div>
 </div><div class="toolset" id="tools"><h3>Tools I use</h3>
-<span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#53e5bd" stroke-width="2"><path d="M7 3h10q5 0 5 5v6q0 5-5 5h-7l-6 3v-4q-2-1-2-4V8q0-5 5-5zM7 9h10M7 13h6"/></svg>ChatGPT</span>
-<span><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#a9a1ff" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></svg>Gemini</span>
-<span><svg aria-hidden="true" viewBox="0 0 24 24" fill="#ffd24d"><rect x="2" y="12" width="5" height="10" rx="1"/><rect x="9" y="7" width="5" height="15" rx="1"/><rect x="16" y="2" width="5" height="20" rx="1"/></svg>Power BI</span></div><p>Currently learning <strong>Java and full-stack fundamentals</strong></p></section>
+<span><svg aria-hidden="true" viewBox="-32 -32 64 64" fill="none" stroke="#62f0cd" stroke-width="4" stroke-linejoin="round"><path transform="rotate(0)" d="M-10 5.77V-14A14 14 0 0 1 16-21.21"/><path transform="rotate(60)" d="M-10 5.77V-14A14 14 0 0 1 16-21.21"/><path transform="rotate(120)" d="M-10 5.77V-14A14 14 0 0 1 16-21.21"/><path transform="rotate(180)" d="M-10 5.77V-14A14 14 0 0 1 16-21.21"/><path transform="rotate(240)" d="M-10 5.77V-14A14 14 0 0 1 16-21.21"/><path transform="rotate(300)" d="M-10 5.77V-14A14 14 0 0 1 16-21.21"/></svg>ChatGPT</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24"><defs><linearGradient id="gemTool" x2="1" y2="1"><stop stop-color="#55ecff"/><stop offset=".48" stop-color="#508bff"/><stop offset=".78" stop-color="#c580ff"/><stop offset="1" stop-color="#ff90b1"/></linearGradient></defs><path fill="url(#gemTool)" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></svg>Gemini</span>
+<span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="14" y="1" width="8" height="22" rx="1.3" fill="#ffdf69"/><rect x="8" y="6" width="8" height="17" rx="1.3" fill="#ffc526"/><rect x="2" y="11" width="8" height="12" rx="1.3" fill="#eea20c"/></svg>Power BI</span></div><p>Currently learning <strong>Java and full-stack fundamentals</strong></p></section>
 <section id="about"><div><small>Visakhapatnam, India</small><h2>About me</h2></div><div><p>I study Computer Engineering at Raghu Engineering College and I’m learning Java and full-stack development. I use AI coding tools to prototype ideas, then test them on the problems that prompted me to build them.</p><p>My favorite part is debugging across the browser and backend. With ClipSnap, that meant tracing an unplayable recording from Chrome to FFmpeg and checking the result in a desktop player.</p></div></section>
 <footer id="contact"><div><div>Open to software engineering opportunities<h2>Let’s connect.</h2></div><a class="btn" href="https://www.linkedin.com/in/borapureddi-chaitanya-kumar-974a58383/">Message me on LinkedIn →</a></div></footer>
 <script>
