@@ -173,6 +173,23 @@ figure:before{content:'';position:absolute;inset:0;background:radial-gradient(#c
 figure{min-height:338px}.ips strong{font-size:13px}#skills strong{display:block;margin:0}.mock{width:88%}
 }
 @media(prefers-reduced-motion:reduce){.scene:after{transition:none}}
+
+figure.ips{background:radial-gradient(ellipse at 15% 0%,#ffab62,transparent 59%),linear-gradient(140deg,#e95f32,#49172d);border-color:#ffa77a88}
+.ips:after{content:none}
+figure.ips:before{background:repeating-radial-gradient(ellipse at 0 100%,transparent 0 15px,#fff3 16px,transparent 17px);transform:rotate(-18deg) scale(1.6)}
+.route{width:min(88%,392px);background:#fff9ef;color:#321d24;border-radius:20px;padding:20px;box-shadow:0 18px 34px #3a001a66,0 0 0 6px #ffffff26;font:14px/1.4 system-ui}
+.routehead{display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:750;letter-spacing:-.6px}
+.sample{font:700 10px/2 monospace;letter-spacing:1.5px;color:#a23617}
+.route select{background:#ffeadb;color:#89290d;border-color:#efbc9d;font:600 14px system-ui;padding:7px}
+.route svg{display:block;width:100%;margin:6px 0}
+.route g circle:first-child{animation:pulseRoute 4.5s infinite;transform-box:fill-box;transform-origin:center}
+.route g:nth-of-type(2) circle:first-child{animation-delay:1.5s}
+.route g:nth-of-type(3) circle:first-child{animation-delay:3s}
+@keyframes pulseRoute{0%,33%,100%{transform:scale(1);opacity:.2}16%{transform:scale(1.5);opacity:.45}}
+#steps div{display:flex;align-items:center;gap:12px;border-top:1px solid #ebdcd0;padding:9px 0;font-weight:550}
+#steps b{font:700 12px monospace;color:#b13d1a}
+@media(max-width:420px){.route{padding:14px;font-size:13px}.routehead{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.route g circle:first-child{animation:none}}
 </style></head>
 <body id="top">
 <div class="sky"><nav><a class="logo" href="#top">BCK<span>.</span></a><div class="pill"><a href="#top">Home</a><a href="#work">Projects</a><a href="#skills">Technologies</a><a href="#about">About</a></div><a href="#contact">Get in touch</a></nav>
@@ -197,7 +214,13 @@ figure{min-height:338px}.ips strong{font-size:13px}#skills strong{display:block;
 <article><figure class="clip" aria-label="ClipSnap crop preview illustration"><div class="mock"><div class="row">✂ ClipSnap <span>Crop preview</span></div><div class="scene"><i></i><b></b><u></u></div><div class="film"></div><div class="row"><label for="ratio">Frame</label><select id="ratio"><option value="16 / 9">16:9 Landscape</option><option value="1 / 1">1:1 Square</option><option value="9 / 16">9:16 Portrait</option></select></div></div></figure>
 <div><small>02 / Video processing</small><h3>ClipSnap</h3><p>My first recording included YouTube’s search bar and sidebar. I added automatic cropping so the exported clip keeps just the video frame.</p>
 <details><summary>How I built it</summary><p>Chrome’s tabCapture API provides audio and video tracks. MediaRecorder captures the selected interval, and FFmpeg processes the recording locally. I tested playback in Windows Media Player and checked the exported frame for unwanted page elements.</p></details></div></article>
-<article><figure class="ips" aria-label="Example learning path"><div class="mock"><div class="row">Sample path<select id="path" aria-label="Learning path"><option>Web</option><option>Java</option></select></div><div id="steps" aria-live="polite"></div></div></figure>
+<article><figure class="ips" aria-label="Example learning path"><div class="route">
+<div class="routehead"><div><div class="sample">SAMPLE PROFILE</div>Learning path</div><select id="path" aria-label="Learning path"><option>Web</option><option>Java</option></select></div>
+<svg viewBox="0 0 320 84" aria-hidden="true">
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff7945" stop-opacity=".42"/><stop offset="1" stop-color="#ff7945" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#sun)" d="M0 68 Q35 68 48 58 C98 17 120 60 160 40 S209 8 270 16 Q302 20 320 3 V84 H0Z"/>
+<path stroke="#e45929" fill="none" stroke-width="3" d="M0 68 Q35 68 48 58 C98 17 120 60 160 40 S209 8 270 16 Q302 20 320 3"/>
+<g transform="translate(48 58)"><circle r="14" fill="#ff6939" opacity=".2"/><circle r="10" fill="#a8320e"/><text y="4" fill="white" text-anchor="middle" font-size="11" font-weight="700">1</text></g><g transform="translate(160 40)"><circle r="14" fill="#ff6939" opacity=".2"/><circle r="10" fill="#a8320e"/><text y="4" fill="white" text-anchor="middle" font-size="11" font-weight="700">2</text></g><g transform="translate(270 16)"><circle r="14" fill="#ff6939" opacity=".2"/><circle r="10" fill="#a8320e"/><text y="4" fill="white" text-anchor="middle" font-size="11" font-weight="700">3</text></g></svg><div id="steps" aria-live="polite"></div></div></figure>
 <div><small>03 / Web application</small><h3>Intelligence Profile System</h3><p>Students often have projects, coursework and certificates scattered across different places. I built a web app that brings them into one profile and suggests skills to learn next.</p>
 <details><summary>How I built it</summary><p>I used the MERN stack to collect and display student profiles. Gemini analyzes the student’s experience and generates personalized learning paths and job recommendations.</p></details></div></article></section>
 <section id="skills"><small>My toolkit</small><h2>Technologies</h2><div class="stack">
@@ -219,7 +242,7 @@ const words=[ $('word').innerHTML,'<b>Resilience</b><br>The ability to recover<b
 let index=0
 $('next').onclick=()=>{index=(index+1)%3;$('word').innerHTML=words[index];$('count').textContent='0'+(index+1)+' / 03'}
 $('ratio').onchange=e=>document.querySelector('.scene').style.setProperty('--crop',e.target.value)
-function path(){ $('steps').innerHTML=($('path').selectedIndex?['Learn Java syntax','Model objects and classes','Build a command-line app']:['Learn JavaScript fundamentals','Build a REST API','Connect a React interface']).map((x,i)=>'<strong>0'+(i+1)+'　'+x+'</strong>').join('') }
+function path(){ $('steps').innerHTML=($('path').selectedIndex?['Learn Java syntax','Model objects and classes','Build a command-line app']:['Learn JavaScript fundamentals','Build a REST API','Connect a React interface']).map((x,i)=>'<div><b>0'+(i+1)+'</b>'+x+'</div>').join('') }
 $('path').onchange=path;path()
 
 // Natural Earth public domain coastlines, sampled via world-atlas 110m
