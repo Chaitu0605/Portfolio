@@ -199,11 +199,11 @@ figure.ips:after{content:none}
 @keyframes showJob{0%,26%{opacity:.25;transform:translateY(6px)}35%,98%{opacity:1;transform:none}}
 }
 @media(max-width:420px){.career{padding:12px;font-size:13px}.career header{font-size:clamp(12px,4vw,16px);gap:3px}.career #replay{padding:5px}.job,.cv{padding:9px;gap:8px}}
- .toolset{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0}
-.toolset h3{margin:0 12px 0 0;font-size:21px}
-.toolset span{display:flex;gap:9px;align-items:center;border:1px solid #74ddff40;background:#10233d;border-radius:24px;padding:10px 17px;color:white;font:600 15px system-ui}
-.toolset svg{width:20px;height:20px}
-@media(max-width:620px){.toolset h3{width:100%}.toolset{gap:8px}.toolset span{font-size:13px;padding:8px;gap:5px}.toolset svg{width:16px}}
+ .toolset{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:38px 0 28px;scroll-margin-top:40px}
+.toolset h3{grid-column:1/-1;margin:0;font-size:clamp(26px,3vw,32px)}
+.toolset span{display:flex;align-items:center;justify-content:center;gap:15px;border:1px solid #74ddff50;background:linear-gradient(120deg,#142f4d,#0d2038);border-radius:18px;padding:22px 10px;color:white;font:650 clamp(20px,2vw,24px)/1.3 system-ui}
+.toolset svg{width:36px;height:36px}
+@media(max-width:720px){.toolset{grid-template-columns:1fr;gap:12px}.toolset span{justify-content:flex-start;padding:15px 22px}.toolset svg{width:30px;height:30px}}
 </style></head>
 <body id="top">
 <div class="sky"><nav><a class="logo" href="#top">BCK<span>.</span></a><div class="pill"><a href="#top">Home</a><a href="#work">Projects</a><a href="#skills">Technologies</a><a href="#about">About</a></div><a href="#contact">Get in touch</a></nav>
@@ -241,7 +241,7 @@ figure.ips:after{content:none}
 <div><b>&lt;/&gt;</b><h3>Frontend</h3><p>HTML · CSS · JavaScript · React</p></div>
 <div><b>{ }</b><h3>Backend &amp; data</h3><p>Python · FastAPI · Node.js · Express · MongoDB</p></div>
 <div><b>✦</b><h3>AI &amp; media</h3><p>Gemini API · Chrome APIs · MediaRecorder · FFmpeg</p></div>
-</div><div class="toolset"><h3>Tools I use</h3>
+</div><div class="toolset" id="tools"><h3>Tools I use</h3>
 <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#53e5bd" stroke-width="2"><path d="M7 3h10q5 0 5 5v6q0 5-5 5h-7l-6 3v-4q-2-1-2-4V8q0-5 5-5zM7 9h10M7 13h6"/></svg>ChatGPT</span>
 <span><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#a9a1ff" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0"/></svg>Gemini</span>
 <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="#ffd24d"><rect x="2" y="12" width="5" height="10" rx="1"/><rect x="9" y="7" width="5" height="15" rx="1"/><rect x="16" y="2" width="5" height="20" rx="1"/></svg>Power BI</span></div><p>Currently learning <strong>Java and full-stack fundamentals</strong></p></section>
